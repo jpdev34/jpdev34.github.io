@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>JPdev34 · Applications gratuites</title>
+<meta name="description" content="Applications gratuites pour apprendre l'anglais, l'informatique et l'analyse comportementale. Sans publicité, sans compte, utilisables hors ligne sur téléphone et ordinateur.">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JPdev34 · Applications gratuites">
+<meta property="og:description" content="Anglais pratique, Analyse comportementale, Atlas du technicien. Gratuites, sans publicité, sans compte, hors ligne.">
+<meta property="og:url" content="https://jpdev34.github.io/">
+<meta property="og:image" content="https://jpdev34.github.io/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* VOICE occasion maîtrisée : vitrine d'un studio logiciel, futuriste mais sérieuse
+   IDEA le poste de pilotage d'un vaisseau : les applis sont des écrans holographiques en vol
+   PICTURE les trois applis en panneaux de verre inclinés au-dessus d'un sol quadrillé lumineux
+   COLOUR nuit #04060c, verre bleu nuit, encre #e8f1ff, cyan #5ce1ff qui mène, violet #8b5cff en soutien, orange #ff6a3d pour l'action
+   TYPE Sora 600 titres + Geist texte
+   LAYOUT laptop : titre à gauche, panneaux à droite ; téléphone : titre, panneaux, boutons */
+@font-face{font-family:'Sora';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/sora-latin.woff2) format('woff2')}
+@font-face{font-family:'Geist';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/geist-latin.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#04060c;--bg2:#070b16;--glass:rgba(120,170,255,.06);--glass2:rgba(120,170,255,.10);--edge:rgba(140,190,255,.16);--edge2:rgba(92,225,255,.45);--ink:#e8f1ff;--mute:#8d9ab3;--cy:#5ce1ff;--vi:#8b5cff;--acc:#ff6a3d;--ok:#4fe3a0;--err:#ff8a7a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:linear-gradient(rgba(140,190,255,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(140,190,255,.035) 1px,transparent 1px) 0 0/48px 48px,radial-gradient(1200px 700px at 80% -10%,rgba(139,92,255,.22),transparent 60%),radial-gradient(900px 600px at 0% 20%,rgba(92,225,255,.12),transparent 60%),var(--bg);color:var(--ink);font:16px/1.65 Geist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{position:relative;padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1200px;margin:0 auto;position:relative}
+h1,h2,h3{font-family:Sora,Geist,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.06;margin:0}
+h1{font-size:clamp(36px,4.8vw,58px)}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--cy),#b9a4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(30px,3.8vw,44px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0}
+.lead{font-size:18px;color:var(--mute);max-width:36em}
+.glass{background:linear-gradient(180deg,var(--glass2),var(--glass));border:1px solid var(--edge);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+/* En-tête */
+.top{position:sticky;top:0;z-index:20;background:rgba(4,6,12,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--edge);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top .in{display:flex;align-items:center;gap:20px;height:66px}
+.logo{display:flex;align-items:center;gap:11px;font:600 18px Sora,sans-serif;text-decoration:none;letter-spacing:-.01em}
+.logo svg{width:32px;height:32px;filter:drop-shadow(0 0 10px rgba(92,225,255,.45))}
+.top nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.top nav a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;padding:8px 12px;border-radius:8px}
+.top nav a:hover{color:var(--ink);background:var(--glass2)}
+.top nav a.cta{color:var(--ink);border:1px solid var(--edge2);box-shadow:0 0 18px -6px var(--cy) inset}
+@media(max-width:560px){.top nav a.opt{display:none}}
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font:600 16px/1 Geist,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:box-shadow .2s,transform .2s}
+.btn.main{background:linear-gradient(90deg,var(--cy),#7aa8ff);color:#03101a;box-shadow:0 0 0 1px rgba(92,225,255,.5),0 8px 30px -8px rgba(92,225,255,.7)}
+.btn.main:hover{box-shadow:0 0 0 1px rgba(92,225,255,.8),0 10px 40px -6px rgba(92,225,255,.9);transform:translateY(-1px)}
+.btn.sec{background:var(--glass);border-color:var(--edge);color:var(--ink)}
+.btn.sec:hover{border-color:var(--edge2)}
+.btn.kofi{background:var(--acc);color:#fff;box-shadow:0 8px 30px -10px var(--acc)}
+.btn svg{width:18px;height:18px}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+/* Premier écran */
+.hero{padding-top:clamp(40px,6vw,88px);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);gap:clamp(32px,5vw,64px);align-items:center}
+.hero .txt{display:grid;gap:26px;position:relative;z-index:2}
+.pill{justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font:500 13px ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--cy);letter-spacing:.02em}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:12px;overflow:hidden}
+.facts div{padding:16px 18px;border-left:1px solid var(--edge)}
+.facts div:first-child{border-left:0}
+.facts b{display:block;font:600 26px/1.1 Sora,sans-serif;letter-spacing:-.02em;color:var(--cy);text-shadow:0 0 18px rgba(92,225,255,.45);white-space:nowrap}
+.facts span{font:13px ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--mute)}
+.stage{position:relative;aspect-ratio:16/12.5;perspective:1600px}
+.floor{position:absolute;left:-30%;right:-30%;bottom:-18%;height:62%;background-image:linear-gradient(rgba(92,225,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(92,225,255,.35) 1px,transparent 1px);background-size:56px 56px;transform:rotateX(72deg);transform-origin:50% 100%;-webkit-mask-image:radial-gradient(ellipse at 50% 100%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 100%,#000 10%,transparent 70%)}
+.halo{position:absolute;left:50%;top:48%;width:80%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(139,92,255,.35),rgba(92,225,255,.12) 45%,transparent 70%)}
+.ring{position:absolute;left:50%;top:50%;width:92%;aspect-ratio:1;transform:translate(-50%,-50%) rotateX(74deg);border-radius:50%;border:1px solid rgba(92,225,255,.5);box-shadow:0 0 30px rgba(92,225,255,.35),inset 0 0 30px rgba(92,225,255,.25)}
+.panes{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-14deg) rotateX(6deg)}
+.win{position:absolute;width:74%;border-radius:14px;overflow:hidden;background:#0a1020;border:1px solid var(--edge2);box-shadow:0 0 0 1px rgba(92,225,255,.08),0 30px 60px -20px rgba(0,0,0,.8),0 0 40px -10px rgba(92,225,255,.45)}
+.win::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.14),transparent 35%,transparent 70%,rgba(92,225,255,.08));pointer-events:none}
+.win .bar{display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;background:rgba(10,18,36,.95);border-bottom:1px solid var(--edge)}
+.win .bar i{width:8px;height:8px;border-radius:50%;background:rgba(140,190,255,.3)}
+.win .bar i:first-child{background:var(--cy);box-shadow:0 0 8px var(--cy)}
+.win .bar small{margin-left:8px;font:12px ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.w1{left:0;top:2%;transform:translateZ(-120px);opacity:.85}
+.w2{left:13%;top:20%;transform:translateZ(-40px)}
+.w3{right:0;top:38%;transform:translateZ(60px)}
+@media(prefers-reduced-motion:no-preference){.panes{animation:float 9s ease-in-out infinite}}
+@keyframes float{0%,100%{transform:rotateY(-14deg) rotateX(6deg) translateY(0)}50%{transform:rotateY(-10deg) rotateX(4deg) translateY(-10px)}}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--edge)}.stage{max-width:620px;width:100%;justify-self:center}}
+/* Section titres */
+.head2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:44px}
+.line{height:1px;background:linear-gradient(90deg,transparent,var(--edge2),transparent);margin:0 auto;max-width:1200px}
+/* Applis */
+.apps{display:grid;gap:28px}
+.app{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,52px);align-items:center;border-radius:14px;padding:clamp(18px,2.6vw,30px);position:relative}
+.app::before{content:"";position:absolute;inset:-1px;border-radius:14px;padding:1px;background:linear-gradient(135deg,var(--c,var(--cy)),transparent 40%,transparent 60%,var(--vi));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.7}
+.app:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.app:nth-child(even) .shot{order:2}
+.app .shot.win{position:relative;width:100%}
+.app .body{display:grid;gap:16px;align-content:start}
+.id{display:flex;align-items:center;gap:14px}
+.id img{width:54px;height:54px;border-radius:14px;box-shadow:0 0 24px -6px var(--c,var(--cy))}
+.id small{display:block;color:var(--c,var(--cy));font:13px ui-monospace,"SF Mono",Menlo,Consolas,monospace;margin-top:6px}
+.hook{font:600 clamp(24px,2.6vw,30px)/1.15 Sora,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.app p{color:#b9c4d8}
+.app ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.app li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}
+.app li svg{width:18px;height:18px;margin-top:3px;color:var(--c,var(--cy));filter:drop-shadow(0 0 6px var(--c,var(--cy)))}
+@media(max-width:860px){.head2{grid-template-columns:1fr}.app,.app:nth-child(even){grid-template-columns:1fr}.app:nth-child(even) .shot{order:0}}
+/* Engagements */
+.pledge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.pledge div{border-radius:14px;padding:24px;display:grid;gap:10px;align-content:start}
+.pledge svg{width:40px;height:40px;padding:8px;border-radius:12px;color:var(--cy);background:rgba(92,225,255,.08);border:1px solid rgba(92,225,255,.3);box-shadow:0 0 20px -6px var(--cy)}
+.pledge p{color:var(--mute);font-size:15px}
+@media(max-width:960px){.pledge{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pledge{grid-template-columns:1fr}}
+/* Installer */
+.inst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:dev}
+.card{border-radius:14px;padding:24px}
+.card h3{font-size:19px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.card h3 svg{width:22px;height:22px;color:var(--cy)}
+.card ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px;color:var(--mute)}
+.card li{counter-increment:s;position:relative;padding-left:36px}
+.card li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 13px Sora,sans-serif;color:var(--cy);border:1px solid rgba(92,225,255,.45)}
+.card b{color:var(--ink);font-weight:600}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.inst{grid-template-columns:1fr}}
+/* Contact */
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,64px);align-items:start}
+.contact .side{display:grid;gap:22px}
+.aside{border-radius:14px;padding:22px;display:grid;gap:12px;justify-items:start}
+.aside p{color:var(--mute)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-radius:14px;padding:clamp(20px,3vw,34px)}
+.f{display:grid;gap:7px}
+.f.full{grid-column:1/-1}
+label{font-weight:600;font-size:15px}
+input,select,textarea{width:100%;font:16px/1.4 Geist,system-ui,sans-serif;color:var(--ink);background:rgba(4,8,18,.7);border:1px solid var(--edge);border-radius:12px;padding:13px}
+select option{background:#0a1020}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px rgba(92,225,255,.18),0 0 20px -6px var(--cy)}
+textarea{min-height:150px;resize:vertical}
+.hp{position:absolute;left:-5000px}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+#etat{font-weight:600;font-size:15px}
+#etat.ok{color:var(--ok)}#etat.err{color:var(--err)}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+/* Bientôt */
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:28px;border-radius:14px;padding:clamp(22px,3vw,40px);border:1px dashed var(--edge2);background:repeating-linear-gradient(135deg,rgba(92,225,255,.04) 0 12px,transparent 12px 24px)}
+.next .txt{display:grid;gap:16px;justify-items:start}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.slot{aspect-ratio:1;border-radius:14px;border:1px dashed var(--edge);display:grid;place-items:center;text-align:center;gap:6px;padding:10px;font:13px ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--mute)}
+.slot b{font:600 30px Sora,sans-serif;color:var(--cy);text-shadow:0 0 18px rgba(92,225,255,.5)}
+.slot.on{border-style:solid;border-color:var(--edge2);box-shadow:0 0 30px -10px var(--cy) inset}
+@media(max-width:860px){.next{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--edge);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));color:var(--mute);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--cy)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-free" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 010-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 000-5c-3 0-4 5-4 5z"/></g></symbol>
+  <symbol id="i-noad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 018 0v3.5"/></g></symbol>
+  <symbol id="i-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8.5a15 15 0 0120 0M5.5 12a10 10 0 0113 0M9 15.5a5 5 0 016 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></g></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></g></symbol>
+</svg>
+
+<header class="top">
+  <div class="in">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ce1ff"/><stop offset="1" stop-color="#8b5cff"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="#070b16" stroke="url(#lg)" stroke-width="1.5"/><path d="M11 9v10.5a3.5 3.5 0 01-3.5 3.5" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/><path d="M15.5 23V9H20a4 4 0 010 8h-4.5" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      JPdev34
+    </a>
+    <nav>
+      <a href="#applis">Applications</a>
+      <a href="#installer" class="opt">Installer</a>
+      <a href="#contact" class="cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="band hero">
+    <div class="in">
+      <div class="txt">
+        <span class="pill glass"><i></i>3 applis en ligne · d'autres à venir</span>
+        <h1>Apprenez plus vite. <em>Sans payer.</em> Sans compte. Sans réseau.</h1>
+        <p class="lead">Envie de vous former à l'anglais, à l'informatique ou à l'analyse du comportement ? Téléchargez mes applis gratuites : installées en trois secondes, elles tournent même en mode avion.</p>
+        <div class="row">
+          <a class="btn main" href="#applis">Télécharger mes applis <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn sec" href="#contact">Me contacter</a>
+        </div>
+        <div class="facts glass">
+          <div><b>3</b><span>applis</span></div>
+          <div><b>0 €</b><span>à vie</span></div>
+          <div><b>0</b><span>pub</span></div>
+          <div><b>100 %</b><span>hors ligne</span></div>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="halo"></div><div class="floor"></div><div class="ring"></div>
+        <div class="panes">
+        <div class="win w1"><div class="bar"><i></i><i></i><i></i><small>atlas-du-technicien</small></div><img src="img/atlas.webp" alt="" width="1280" height="800"></div>
+        <div class="win w2"><div class="bar"><i></i><i></i><i></i><small>analyse-comportementale</small></div><img src="img/analyse.webp" alt="" width="1280" height="800"></div>
+        <div class="win w3"><div class="bar"><i></i><i></i><i></i><small>anglais-pratique</small></div><img src="img/anglais.webp" alt="" width="1280" height="800"></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="line"></div>
+  <section class="band" id="applis">
+    <div class="in">
+      <div class="head2">
+        <h2>Trois applis. Zéro excuse pour ne pas progresser.</h2>
+        <p class="lead">Complètes dès la première ouverture, sans version « premium » cachée. Vos progrès restent chez vous.</p>
+      </div>
+      <div class="apps">
+      <article class="app glass" style="--c:#5ce1ff">
+        <div class="shot win"><div class="bar"><i></i><i></i><i></i><small>jpdev34.github.io/anglais-pratique</small></div><img src="img/anglais.webp" alt="Accueil de l'application Anglais pratique" width="1280" height="800" loading="lazy"></div>
+        <div class="body">
+          <div class="id"><img src="img/logo-anglais.png" alt=""><div><h3>Anglais pratique</h3><small>// anglais du quotidien + IT</small></div></div>
+          <p class="hook">Du « Hello » au meeting technique.</p>
+          <p>Envie de comprendre les gens et de vous faire comprendre, au quotidien comme au travail ? Avancez du niveau débutant au niveau avancé, avec l'anglais britannique et américain côte à côte.</p>
+          <ul>
+            <li><svg><use href="#i-check"/></svg>Une leçon par jour, grammaire, conjugaison et verbes irréguliers</li>
+            <li><svg><use href="#i-check"/></svg>Écoute quotidienne, prononciation et phonétique</li>
+            <li><svg><use href="#i-check"/></svg>Correcteur de phrases et dictionnaire hors ligne</li>
+            <li><svg><use href="#i-check"/></svg>Situations de la vie courante et civilisation</li>
+          </ul>
+          <div class="row"><a class="btn main" href="https://jpdev34.github.io/anglais-pratique/">Télécharger gratuitement</a></div>
+        </div>
+      </article>
+
+      <article class="app glass" style="--c:#a98bff">
+        <div class="shot win"><div class="bar"><i></i><i></i><i></i><small>jpdev34.github.io/analyse-comportementale</small></div><img src="img/analyse.webp" alt="Accueil de l'application Analyse comportementale" width="1280" height="800" loading="lazy"></div>
+        <div class="body">
+          <div class="id"><img src="img/logo-analyse.png" alt=""><div><h3>Analyse comportementale</h3><small>// 12 modules · 125 séances</small></div></div>
+          <p class="hook">Comprenez ce que les gens ne disent pas.</p>
+          <p>Envie de mieux comprendre les comportements ? Biais, observation, entretien éthique et protection des victimes, expliqués simplement et avec leurs limites.</p>
+          <ul>
+            <li><svg><use href="#i-check"/></svg>12 modules et 125 séances</li>
+            <li><svg><use href="#i-check"/></svg>345 fiches de notions avec auteurs et références</li>
+            <li><svg><use href="#i-check"/></svg>Suivi de progression et règles de prudence</li>
+          </ul>
+          <div class="row"><a class="btn main" href="https://jpdev34.github.io/analyse-comportementale/">Télécharger gratuitement</a></div>
+        </div>
+      </article>
+
+      <article class="app glass" style="--c:#4fe3a0">
+        <div class="shot win"><div class="bar"><i></i><i></i><i></i><small>jpdev34.github.io/atlas-du-technicien</small></div><img src="img/atlas.webp" alt="Accueil de l'application Atlas du technicien" width="1280" height="800" loading="lazy"></div>
+        <div class="body">
+          <div class="id"><img src="img/logo-atlas.png" alt=""><div><h3>Atlas du technicien</h3><small>// python · réseau · cyber · IA</small></div></div>
+          <p class="hook">Du <span style="font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:500">print()</span> au pare-feu, tout dans votre poche.</p>
+          <p>Envie de vous former au code, au réseau ou à la cybersécurité ? Fiches claires, exemples commentés, exercices et cartes mémoire pour apprendre et réviser.</p>
+          <ul>
+            <li><svg><use href="#i-check"/></svg>225 fiches et 381 exercices</li>
+            <li><svg><use href="#i-check"/></svg>218 commandes et formules, 957 termes au glossaire</li>
+            <li><svg><use href="#i-check"/></svg>Parcours guidés et révision du jour</li>
+          </ul>
+          <div class="row"><a class="btn main" href="https://jpdev34.github.io/atlas-du-technicien/">Télécharger gratuitement</a></div>
+        </div>
+      </article>
+      </div>
+      <div class="next">
+        <div class="txt">
+          <span class="pill glass"><i></i>en développement</span>
+          <h3 class="hook">D'autres applis arrivent. La prochaine, c'est peut-être vous qui l'inventez.</h3>
+          <p style="color:#b9c4d8">Il vous manque un outil pour apprendre, réviser ou vous organiser ? Proposez votre idée : les meilleures deviendront les prochaines applis gratuites.</p>
+          <a class="btn main" href="#contact" id="idee">Proposer une idée d'appli <svg><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="slots" aria-hidden="true">
+          <div class="slot on"><div><b>04</b><br>à venir</div></div>
+          <div class="slot"><div><b>05</b><br>votre idée ?</div></div>
+          <div class="slot"><div><b>06</b><br>votre idée ?</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <h2>Zéro compromis.</h2>
+      <div class="pledge">
+        <div class="glass"><svg><use href="#i-free"/></svg><h3>Gratuit</h3><p>Toutes les fonctions sont accessibles, sans abonnement ni version payante.</p></div>
+        <div class="glass"><svg><use href="#i-noad"/></svg><h3>Sans publicité</h3><p>Aucune bannière, aucune vidéo imposée, rien pour vous distraire.</p></div>
+        <div class="glass"><svg><use href="#i-lock"/></svg><h3>Sans compte</h3><p>Pas d'inscription. Vos données restent sur votre appareil.</p></div>
+        <div class="glass"><svg><use href="#i-off"/></svg><h3>Hors ligne</h3><p>Une fois ouverte, l'application fonctionne même sans Internet.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="line"></div>
+  <section class="band" id="installer">
+    <div class="in">
+      <div class="head2">
+        <h2>Installée en 3 gestes.</h2>
+        <p class="lead">Pas de magasin, pas de compte, pas d'attente. Ouvrez l'appli et ajoutez-la à votre écran d'accueil.</p>
+      </div>
+      <div class="inst">
+        <div class="card glass"><h3><svg><use href="#i-phone"/></svg>Android</h3><ol><li>Ouvrez l'application dans <b>Chrome</b>.</li><li>Touchez le menu <b>⋮</b> en haut à droite.</li><li>Choisissez <b>Installer l'application</b>.</li></ol></div>
+        <div class="card glass"><h3><svg><use href="#i-phone"/></svg>iPhone et iPad</h3><ol><li>Ouvrez l'application dans <b>Safari</b>.</li><li>Touchez le bouton <b>Partager</b>.</li><li>Choisissez <b>Sur l'écran d'accueil</b>.</li></ol></div>
+        <div class="card glass"><h3><svg><use href="#i-pc"/></svg>Windows et Mac</h3><ol><li>Ouvrez l'application dans <b>Chrome</b> ou <b>Edge</b>.</li><li>Cliquez sur l'icône <b>Installer</b> dans la barre d'adresse.</li><li>Elle s'ouvre dans sa propre fenêtre.</li></ol></div>
+      </div>
+      <p class="small" style="margin-top:20px">Les mises à jour se font toutes seules dès que vous êtes connecté.</p>
+    </div>
+  </section>
+
+  <div class="line"></div>
+  <section class="band" id="contact">
+    <div class="in contact">
+      <div class="side">
+        <h2>Une idée ? Parlons-en.</h2>
+        <p class="lead">Une idée d'appli, une question, un bug repéré ? Chaque message est lu, et vous recevez une réponse par e-mail.</p>
+        <div class="aside glass">
+          <h3>Gardez-les gratuites</h3>
+          <p>Un café offert finance la prochaine appli. Pas d'abonnement, pas d'obligation.</p>
+          <a class="btn kofi" href="https://ko-fi.com/jpdev34">Faire un don sur Ko-fi</a>
+        </div>
+        <div class="aside glass">
+          <h3>Code ouvert</h3>
+          <p>Le code est public sur GitHub. Rien à cacher.</p>
+          <a class="btn sec" href="https://github.com/jpdev34">github.com/jpdev34</a>
+        </div>
+      </div>
+      <form class="glass" id="form" action="https://formspree.io/f/FORM_ID" method="POST">
+        <div class="f"><label for="nom">Prénom ou pseudo</label><input id="nom" name="nom" autocomplete="nickname" required maxlength="80"></div>
+        <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
+        <div class="f full"><label for="sujet">Sujet</label>
+          <select id="sujet" name="sujet">
+            <option>Anglais pratique</option>
+            <option>Analyse comportementale</option>
+            <option>Atlas du technicien</option>
+            <option>Idée d'appli</option>
+            <option>Suggestion</option>
+            <option>Autre</option>
+          </select></div>
+        <div class="f full"><label for="message">Message</label><textarea id="message" name="message" required maxlength="4000"></textarea></div>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="send">
+          <button class="btn main" type="submit" id="envoyer">Envoyer le message</button>
+          <span id="etat" role="status" aria-live="polite"></span>
+        </div>
+        <p class="small full" style="grid-column:1/-1">Votre e-mail sert uniquement à vous répondre. Il n'est ni publié ni partagé.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© <span id="annee">2026</span> JPdev34</span>
+    <nav><a href="#applis">Applications</a><a href="https://ko-fi.com/jpdev34">Ko-fi</a><a href="https://github.com/jpdev34">GitHub</a><a href="#contact">Contact</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+  document.getElementById('annee').textContent = new Date().getFullYear();
+  document.getElementById('idee').addEventListener('click', () => { document.getElementById('sujet').value = "Idée d'appli"; });
+  const form = document.getElementById('form'), etat = document.getElementById('etat'), bouton = document.getElementById('envoyer');
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    if (form.action.includes('FORM_ID')) {
+      etat.className = 'err';
+      etat.textContent = "Le formulaire sera bientôt actif. En attendant, écrivez-moi sur Ko-fi.";
+      return;
+    }
+    bouton.disabled = true; etat.className = ''; etat.textContent = 'Envoi en cours…';
+    fetch(form.action, {method:'POST', body:new FormData(form), headers:{'Accept':'application/json'}})
+      .then(r => { if (!r.ok) throw new Error(); form.reset(); etat.className = 'ok'; etat.textContent = 'Merci, votre message est bien parti.'; })
+      .catch(() => { etat.className = 'err'; etat.textContent = "Le message n'est pas parti. Vérifiez votre connexion et réessayez."; })
+      .finally(() => { bouton.disabled = false; });
+  });
+}
+</script>
+</body>
+</html>
