@@ -18,7 +18,7 @@
 <style>
 /* VOICE occasion maîtrisée : vitrine d'un studio logiciel, futuriste mais sérieuse
    IDEA le poste de pilotage d'un vaisseau : les applis sont des écrans holographiques en vol
-   PICTURE les trois applis en panneaux de verre inclinés au-dessus d'un sol quadrillé lumineux
+   PICTURE les quatre applis en panneaux de verre inclinés au-dessus d'un sol quadrillé lumineux
    COLOUR nuit #04060c, verre bleu nuit, encre #e8f1ff, cyan #5ce1ff qui mène, violet #8b5cff en soutien, orange #ff6a3d pour l'action
    TYPE Sora 600 titres + Geist texte
    LAYOUT laptop : titre à gauche, panneaux à droite ; téléphone : titre, panneaux, boutons */
@@ -83,9 +83,10 @@ p{margin:0}
 .win .bar i:first-child{background:var(--cy);box-shadow:0 0 8px var(--cy)}
 .win .bar small{margin-left:8px;font:12px ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .win img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.w1{left:0;top:2%;transform:translateZ(-120px);opacity:.85}
-.w2{left:13%;top:20%;transform:translateZ(-40px)}
-.w3{right:0;top:38%;transform:translateZ(60px)}
+.w1{left:0;top:0;transform:translateZ(-160px);opacity:.85}
+.w2{left:8%;top:13%;transform:translateZ(-90px)}
+.w3{left:17%;top:27%;transform:translateZ(-20px)}
+.w4{right:0;top:42%;transform:translateZ(60px)}
 @media(prefers-reduced-motion:no-preference){.panes{animation:float 9s ease-in-out infinite}}
 @keyframes float{0%,100%{transform:rotateY(-14deg) rotateX(6deg) translateY(0)}50%{transform:rotateY(-10deg) rotateX(4deg) translateY(-10px)}}
 @media(max-width:860px){.hero .in{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--edge)}.stage{max-width:620px;width:100%;justify-self:center}}
@@ -211,6 +212,7 @@ footer a:hover{color:var(--cy)}
         <div class="win w1"><div class="bar"><i></i><i></i><i></i><small>atlas-du-technicien</small></div><img src="img/atlas.webp" alt="" width="1280" height="800"></div>
         <div class="win w2"><div class="bar"><i></i><i></i><i></i><small>analyse-comportementale</small></div><img src="img/analyse.webp" alt="" width="1280" height="800"></div>
         <div class="win w3"><div class="bar"><i></i><i></i><i></i><small>anglais-pratique</small></div><img src="img/anglais.webp" alt="" width="1280" height="800"></div>
+        <div class="win w4"><div class="bar"><i></i><i></i><i></i><small>flow-vitalite</small></div><img src="img/flow.webp" alt="" width="1280" height="800"></div>
       </div>
       </div>
     </div>
