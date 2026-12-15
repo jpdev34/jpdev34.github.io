@@ -89,6 +89,14 @@ p{margin:0}
 .w4{left:20%;top:32%;transform:translateZ(10px)}
 .w5{right:0;top:44%;transform:translateZ(80px)}
 @media(prefers-reduced-motion:no-preference){.panes{animation:float 9s ease-in-out infinite}}
+.halo,.floor,.ring{pointer-events:none}
+.panes:hover{animation-play-state:paused}
+a.win{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s,box-shadow .45s}
+.panes.dim a.win{opacity:.5}
+.panes a.win.on{opacity:1;transform:translateZ(150px) scale(1.02);box-shadow:0 0 0 1px rgba(92,225,255,.5),0 40px 80px -20px rgba(0,0,0,.9),0 0 60px -6px rgba(92,225,255,.8)}
+a.win .go{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;font:600 14px Sora,sans-serif;white-space:nowrap;color:#04101c;background:var(--cy);box-shadow:0 0 24px -4px var(--cy);opacity:0;transition:opacity .3s;z-index:2}
+a.win.on .go,a.win:focus-visible .go{opacity:1}
+a.win:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 @keyframes float{0%,100%{transform:rotateY(-14deg) rotateX(6deg) translateY(0)}50%{transform:rotateY(-10deg) rotateX(4deg) translateY(-10px)}}
 @media(max-width:860px){.hero .in{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--edge)}.stage{max-width:620px;width:100%;justify-self:center}}
 /* Section titres */
@@ -207,14 +215,14 @@ footer a:hover{color:var(--cy)}
           <div><b>100 %</b><span>hors ligne</span></div>
         </div>
       </div>
-      <div class="stage" aria-hidden="true">
-        <div class="halo"></div><div class="floor"></div><div class="ring"></div>
+      <div class="stage">
+        <div class="halo" aria-hidden="true"></div><div class="floor" aria-hidden="true"></div><div class="ring" aria-hidden="true"></div>
         <div class="panes">
-        <div class="win w1"><div class="bar"><i></i><i></i><i></i><small>atlas-du-technicien</small></div><img src="img/atlas.webp" alt="" width="1280" height="800"></div>
-        <div class="win w2"><div class="bar"><i></i><i></i><i></i><small>analyse-comportementale</small></div><img src="img/analyse.webp" alt="" width="1280" height="800"></div>
-        <div class="win w3"><div class="bar"><i></i><i></i><i></i><small>anglais-pratique</small></div><img src="img/anglais.webp" alt="" width="1280" height="800"></div>
-        <div class="win w4"><div class="bar"><i></i><i></i><i></i><small>flow-vitalite</small></div><img src="img/flow.webp" alt="" width="1280" height="800"></div>
-        <div class="win w5"><div class="bar"><i></i><i></i><i></i><small>codex-swtor</small></div><img src="img/codex.webp" alt="" width="1280" height="800"></div>
+        <a class="win w1" href="https://jpdev34.github.io/atlas-du-technicien/" aria-label="Ouvrir Atlas du technicien"><div class="bar"><i></i><i></i><i></i><small>atlas-du-technicien</small></div><img src="img/atlas.webp" alt="" width="1280" height="800"><span class="go">Ouvrir Atlas du technicien →</span></a>
+        <a class="win w2" href="https://jpdev34.github.io/analyse-comportementale/" aria-label="Ouvrir Analyse comportementale"><div class="bar"><i></i><i></i><i></i><small>analyse-comportementale</small></div><img src="img/analyse.webp" alt="" width="1280" height="800"><span class="go">Ouvrir Analyse comportementale →</span></a>
+        <a class="win w3" href="https://jpdev34.github.io/anglais-pratique/" aria-label="Ouvrir Anglais pratique"><div class="bar"><i></i><i></i><i></i><small>anglais-pratique</small></div><img src="img/anglais.webp" alt="" width="1280" height="800"><span class="go">Ouvrir Anglais pratique →</span></a>
+        <a class="win w4" href="https://jpdev34.github.io/flow-vitalite/" aria-label="Ouvrir Flow Vitalité"><div class="bar"><i></i><i></i><i></i><small>flow-vitalite</small></div><img src="img/flow.webp" alt="" width="1280" height="800"><span class="go">Ouvrir Flow Vitalité →</span></a>
+        <a class="win w5" href="https://jpdev34.github.io/codex-swtor/" aria-label="Ouvrir Le Codex de l'aventurier"><div class="bar"><i></i><i></i><i></i><small>codex-swtor</small></div><img src="img/codex.webp" alt="" width="1280" height="800"><span class="go">Ouvrir Le Codex de l'aventurier →</span></a>
       </div>
       </div>
     </div>
@@ -418,6 +426,13 @@ footer a:hover{color:var(--cy)}
       .finally(() => { bouton.disabled = false; });
   });
 }
+</script>
+<script>
+(()=>{const p=document.querySelector('.panes');if(!p)return;const ws=[...p.querySelectorAll('a.win')];let i=ws.length-1,hov=false;
+const set=k=>{ws.forEach((w,j)=>w.classList.toggle('on',j===k));p.classList.add('dim')};
+ws.forEach((w,j)=>{w.addEventListener('mouseenter',()=>{hov=true;i=j;set(j)});w.addEventListener('focus',()=>{i=j;set(j)})});
+p.addEventListener('mouseleave',()=>{hov=false});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(hov||document.hidden)return;i=(i+1)%ws.length;set(i)},3200);})();
 </script>
 </body>
 </html>
