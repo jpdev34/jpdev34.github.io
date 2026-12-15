@@ -41,6 +41,8 @@ p{margin:0}
 .lead{font-size:18px;color:var(--mute);max-width:36em}
 .glass{background:linear-gradient(180deg,var(--glass2),var(--glass));border:1px solid var(--edge);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 /* En-tête */
+.totop{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font:600 15px Sora,sans-serif;color:#04101c;background:var(--cy);text-decoration:none;box-shadow:0 0 26px -4px var(--cy),0 10px 30px -10px rgba(0,0,0,.8);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
 .top{position:sticky;top:0;z-index:20;background:rgba(4,6,12,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--edge);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .top .in{display:flex;align-items:center;gap:20px;height:66px}
 .logo{display:flex;align-items:center;gap:11px;font:600 18px Sora,sans-serif;text-decoration:none;letter-spacing:-.01em}
@@ -196,6 +198,7 @@ footer a:hover{color:var(--cy)}
       JPdev34
     </a>
     <nav>
+      <a href="#">Accueil</a>
       <a href="#applis">Applications</a>
       <a href="#installer" class="opt">Installer</a>
       <a href="#contact" class="cta">Contact</a>
@@ -410,7 +413,7 @@ footer a:hover{color:var(--cy)}
 <footer>
   <div class="in">
     <span>© <span id="annee">2026</span> JPdev34</span>
-    <nav><a href="#applis">Applications</a><a href="https://ko-fi.com/jpdev34">Ko-fi</a><a href="https://github.com/jpdev34">GitHub</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#">Accueil</a><a href="#applis">Applications</a><a href="https://ko-fi.com/jpdev34">Ko-fi</a><a href="https://github.com/jpdev34">GitHub</a><a href="#contact">Contact</a></nav>
   </div>
 </footer>
 
@@ -446,5 +449,7 @@ ws.forEach((w,j)=>w.addEventListener('focus',()=>set(j)));
 ds.forEach((d,j)=>{d.addEventListener('pointerenter',()=>{hov=true;clearTimeout(t);set(j)});d.addEventListener('focus',()=>set(j))});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(hov||document.hidden)return;set((i+1)%ws.length)},3200);})();
 </script>
+<a class="totop" href="#" aria-label="Revenir à l'accueil du site">↑ Accueil</a>
+<script>(()=>{const t=document.querySelector('.totop');const f=()=>t.classList.toggle('show',scrollY>600);addEventListener('scroll',f,{passive:true});f();t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})})();</script>
 </body>
 </html>
