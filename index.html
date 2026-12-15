@@ -90,13 +90,19 @@ p{margin:0}
 .w5{right:0;top:44%;transform:translateZ(80px)}
 @media(prefers-reduced-motion:no-preference){.panes{animation:float 9s ease-in-out infinite}}
 .halo,.floor,.ring{pointer-events:none}
-.panes:hover{animation-play-state:paused}
+.stage:hover .panes{animation-play-state:paused}
 a.win{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s,box-shadow .45s}
 .panes.dim a.win{opacity:.5}
+.panes.still,.panes.still a.win{transition:none!important;animation:none!important}
 .panes a.win.on{opacity:1;transform:translateZ(150px) scale(1.02);box-shadow:0 0 0 1px rgba(92,225,255,.5),0 40px 80px -20px rgba(0,0,0,.9),0 0 60px -6px rgba(92,225,255,.8)}
 a.win .go{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;font:600 14px Sora,sans-serif;white-space:nowrap;color:#04101c;background:var(--cy);box-shadow:0 0 24px -4px var(--cy);opacity:0;transition:opacity .3s;z-index:2}
 a.win.on .go,a.win:focus-visible .go{opacity:1}
 a.win:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.dock{position:absolute;left:50%;bottom:-6%;transform:translateX(-50%);display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(6,12,26,.82);border:1px solid var(--edge2);backdrop-filter:blur(8px);box-shadow:0 10px 40px -10px rgba(0,0,0,.8);z-index:20}
+.dk{display:flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:999px;color:var(--mute);text-decoration:none;font:600 13px Sora,sans-serif;transition:background .25s,color .25s,box-shadow .25s}
+.dk img{width:28px;height:28px;border-radius:8px}
+.dk.on,.dk:hover,.dk:focus-visible{color:#04101c;background:var(--cy);box-shadow:0 0 22px -4px var(--cy)}
+@media(max-width:520px){.dk span{display:none}.dk{padding:6px}}
 @keyframes float{0%,100%{transform:rotateY(-14deg) rotateX(6deg) translateY(0)}50%{transform:rotateY(-10deg) rotateX(4deg) translateY(-10px)}}
 @media(max-width:860px){.hero .in{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--edge)}.stage{max-width:620px;width:100%;justify-self:center}}
 /* Section titres */
@@ -224,6 +230,7 @@ footer a:hover{color:var(--cy)}
         <a class="win w4" href="https://jpdev34.github.io/flow-vitalite/" aria-label="Ouvrir Flow Vitalité"><div class="bar"><i></i><i></i><i></i><small>flow-vitalite</small></div><img src="img/flow.webp" alt="" width="1280" height="800"><span class="go">Ouvrir Flow Vitalité →</span></a>
         <a class="win w5" href="https://jpdev34.github.io/codex-swtor/" aria-label="Ouvrir Le Codex de l'aventurier"><div class="bar"><i></i><i></i><i></i><small>codex-swtor</small></div><img src="img/codex.webp" alt="" width="1280" height="800"><span class="go">Ouvrir Le Codex de l'aventurier →</span></a>
       </div>
+        <nav class="dock" aria-label="Choisir une appli"><a class="dk" href="https://jpdev34.github.io/atlas-du-technicien/" data-k="0"><img src="img/logo-atlas.png" alt="" width="28" height="28"><span>Atlas</span></a><a class="dk" href="https://jpdev34.github.io/analyse-comportementale/" data-k="1"><img src="img/logo-analyse.png" alt="" width="28" height="28"><span>Analyse</span></a><a class="dk" href="https://jpdev34.github.io/anglais-pratique/" data-k="2"><img src="img/logo-anglais.png" alt="" width="28" height="28"><span>Anglais</span></a><a class="dk" href="https://jpdev34.github.io/flow-vitalite/" data-k="3"><img src="img/logo-flow.png" alt="" width="28" height="28"><span>Flow</span></a><a class="dk" href="https://jpdev34.github.io/codex-swtor/" data-k="4"><img src="img/logo-codex.png" alt="" width="28" height="28"><span>Codex</span></a></nav>
       </div>
     </div>
   </section>
@@ -428,11 +435,16 @@ footer a:hover{color:var(--cy)}
 }
 </script>
 <script>
-(()=>{const p=document.querySelector('.panes');if(!p)return;const ws=[...p.querySelectorAll('a.win')];let i=ws.length-1,hov=false;
-const set=k=>{ws.forEach((w,j)=>w.classList.toggle('on',j===k));p.classList.add('dim')};
-ws.forEach((w,j)=>{w.addEventListener('mouseenter',()=>{hov=true;i=j;set(j)});w.addEventListener('focus',()=>{i=j;set(j)})});
-p.addEventListener('mouseleave',()=>{hov=false});
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(hov||document.hidden)return;i=(i+1)%ws.length;set(i)},3200);})();
+(()=>{const p=document.querySelector('.panes'),st=document.querySelector('.stage');if(!p||!st)return;const ws=[...p.querySelectorAll('a.win')],ds=[...document.querySelectorAll('.dock .dk')];
+let i=-1,hov=false,t=0,want=-1,rest=[];
+const set=k=>{i=k;ws.forEach((w,j)=>w.classList.toggle('on',j===k));ds.forEach((d,j)=>d.classList.toggle('on',j===k));p.classList.add('dim')};
+const measure=()=>{p.classList.add('still');const o=ws.map(w=>w.classList.contains('on'));ws.forEach(w=>w.classList.remove('on'));const s=st.getBoundingClientRect();rest=ws.map(w=>{const r=w.getBoundingClientRect();return[r.left-s.left,r.top-s.top,r.right-s.left,r.bottom-s.top]});ws.forEach((w,j)=>o[j]&&w.classList.add('on'));void p.offsetWidth;p.classList.remove('still')};
+measure();addEventListener('resize',measure);
+st.addEventListener('pointermove',e=>{if(e.target.closest('.dock'))return;hov=true;const s=st.getBoundingClientRect(),x=e.clientX-s.left,y=e.clientY-s.top;let k=-1;rest.forEach((r,j)=>{if(x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3])k=j});if(k<0||k===i){clearTimeout(t);want=-1;return}if(k!==want){want=k;clearTimeout(t);t=setTimeout(()=>{set(want);want=-1},120)}});
+st.addEventListener('pointerleave',()=>{hov=false;clearTimeout(t);want=-1});
+ws.forEach((w,j)=>w.addEventListener('focus',()=>set(j)));
+ds.forEach((d,j)=>{d.addEventListener('pointerenter',()=>{hov=true;clearTimeout(t);set(j)});d.addEventListener('focus',()=>set(j))});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(hov||document.hidden)return;set((i+1)%ws.length)},3200);})();
 </script>
 </body>
 </html>
