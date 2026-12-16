@@ -412,7 +412,7 @@ footer a:hover{color:var(--cy)}
 
 <footer>
   <div class="in">
-    <span>© <span id="annee">2026</span> JPdev34</span>
+    <span>© <span id="annee">2026</span> JPdev34 · Mesure d'audience anonyme, sans cookies</span>
     <nav><a href="#">Accueil</a><a href="#applis">Applications</a><a href="https://ko-fi.com/jpdev34">Ko-fi</a><a href="https://github.com/jpdev34">GitHub</a><a href="#contact">Contact</a></nav>
   </div>
 </footer>
@@ -451,5 +451,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(h
 </script>
 <a class="totop" href="#" aria-label="Revenir à l'accueil du site">↑ Accueil</a>
 <script>(()=>{const t=document.querySelector('.totop');const f=()=>t.classList.toggle('show',scrollY>600);addEventListener('scroll',f,{passive:true});f();t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})})();</script>
+<!-- Mesure d'audience anonyme, sans cookies (GoatCounter) -->
+<script>window.goatcounter={path:function(p){try{return matchMedia('(display-mode: standalone)').matches?p+'#appli-installee':p}catch(e){return p}}};</script>
+<script data-goatcounter="https://jpdev34.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
