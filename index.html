@@ -163,6 +163,12 @@ textarea{min-height:150px;resize:vertical}
 #etat{font-weight:600;font-size:15px}
 #etat.ok{color:var(--ok)}#etat.err{color:var(--err)}
 @media(max-width:860px){.contact{grid-template-columns:1fr}}
+.news{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);align-items:start}
+.news .box{border-radius:14px;padding:clamp(18px,2.6vw,28px);display:grid;gap:14px}
+.news .ml-embedded{min-height:120px}
+.news .kofi-card{border-color:rgba(255,106,61,.45);box-shadow:0 0 40px -18px var(--acc)}
+.news .kofi-card ul{margin:0;padding-left:20px;color:var(--mute);display:grid;gap:6px}
+@media(max-width:860px){.news{grid-template-columns:1fr}}
 @media(max-width:520px){form{grid-template-columns:1fr}}
 /* Bientôt */
 .next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:28px;border-radius:14px;padding:clamp(22px,3vw,40px);border:1px dashed var(--edge2);background:repeating-linear-gradient(135deg,rgba(92,225,255,.04) 0 12px,transparent 12px 24px)}
@@ -178,6 +184,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--cy)}
 </style>
+<!-- MailerLite (formulaire d'inscription) -->
+<script>
+(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+ml('account', '2872402');
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -368,6 +379,32 @@ footer a:hover{color:var(--cy)}
   </section>
 
   <div class="line"></div>
+  <section class="band" id="nouvelles">
+    <div class="in">
+      <div class="head2">
+        <h2>Restez prévenu.</h2>
+        <p class="lead">De nouvelles applis arrivent régulièrement. Laissez votre e-mail pour les découvrir en premier, ou aidez-moi à les garder gratuites.</p>
+      </div>
+      <div class="news">
+        <div class="box glass">
+          <!-- Formulaire d'inscription MailerLite -->
+          <div class="ml-embedded" data-form="HIXfOO"></div>
+          <p class="small">1 à 2 e-mails par mois, pas plus. Désinscription en un clic. Votre e-mail n'est ni vendu ni partagé.</p>
+        </div>
+        <div class="box glass kofi-card">
+          <h3>Soutenir mes applis</h3>
+          <p class="small">Toutes mes applis sont gratuites, sans pub et sans compte. Si l'une d'elles vous aide, un café offert finance la suivante.</p>
+          <ul>
+            <li>Un don unique, du montant que vous voulez</li>
+            <li>Ou un petit soutien mensuel, sans engagement</li>
+          </ul>
+          <a class="btn kofi" href="https://ko-fi.com/jpdev34" target="_blank" rel="noopener">Offrir un café sur Ko-fi</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="line"></div>
   <section class="band" id="contact">
     <div class="in contact">
       <div class="side">
@@ -393,6 +430,7 @@ footer a:hover{color:var(--cy)}
             <option>Analyse comportementale</option>
             <option>Atlas du technicien</option>
             <option>Flow Vitalité</option>
+            <option>Le Codex de l'aventurier</option>
             <option>Idée d'appli</option>
             <option>Suggestion</option>
             <option>Autre</option>
